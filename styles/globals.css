@@ -1,0 +1,502 @@
+/* ================= VARIABLES ================= */
+
+:root {
+  --bg: #f7f2ed;
+  --panel: #f1ebe6;
+  --card: #f9f5f2;
+  --white: #ffffff;
+
+  --text: #111111;
+  --muted: #8a8a8a;
+
+  --radius-xl: 36px;
+  --radius-lg: 26px;
+  --radius-md: 18px;
+  --radius-sm: 14px;
+
+  --gradient-main: linear-gradient(135deg, #004aad, #eca785);
+  --gradient-soft: linear-gradient(135deg, #eef3ff, #fff2ea);
+  --gradient-action: linear-gradient(90deg, #ff0080, #ff6a00);
+
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+/* 🔥 DARK MODE OVERRIDES */
+.app.dark {
+  --bg: #050505;
+  /* Deep Black */
+  --panel: #141414;
+  /* Darker Gray */
+  --card: #1f1f1f;
+  --white: #1f1f1f;
+  /* Cards background */
+
+  --text: #f0f0f0;
+  --muted: #a0a0a0;
+
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.3);
+
+  /* Update specific overrides if needed for specific elements */
+}
+
+/* Ensure inputs in dark mode have correct text color */
+.app.dark .input,
+.app.dark .input-card .input,
+.app.dark textarea,
+.app.dark select {
+  color: #ffffff !important;
+}
+
+/* Ensure placeholder contrast in dark mode */
+.app.dark .input::placeholder,
+.app.dark .input-card .input::placeholder {
+  color: #888;
+}
+
+/* Ensure icons/buttons in dark mode are visible */
+.app.dark .slide-btn {
+  color: #fff;
+}
+
+.app.dark .tab {
+  color: #aaa;
+}
+
+.app.dark .tab.active {
+  color: #fff;
+}
+
+.app.dark .slide-item {
+  background: #2a2a2a;
+  color: #fff;
+}
+
+/* Force Canvas Slide to remain WHITE aka "Paper" */
+/* The slide motion.div in Canvas.js has inline styles, but let's ensure no global overrides break it. */
+/* Just purely ensuring contrast for the UI around it. */
+
+/* ================= RESET ================= */
+
+* {
+  box-sizing: border-box;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ================= APP ================= */
+
+/* ================= APP ================= */
+
+.app {
+  height: 100vh;
+  /* Fixed height */
+  overflow: hidden;
+  /* Prevent scroll */
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  height: 76px;
+  padding: 0 20px;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow-soft);
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+  /* 🔥 CRITICAL: Prevent wrapping */
+  gap: 10px;
+  /* Adjust gap to fit content */
+  overflow: hidden;
+  /* Hide overflow */
+}
+
+/* Ensure children don't wrap internally and maintain size */
+.header>* {
+  white-space: nowrap;
+  flex-shrink: 0;
+  /* Prevent shrinking if possible, or manage it */
+}
+
+.app.preview .slide-preview {
+  /* 🔥 JS Scaling logic in Canvas.js handles sizing now */
+  /* Remove width/height overrides to avoid conflict */
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.5) !important;
+}
+
+.app.preview .header {
+  display: none !important;
+  /* 🔥 FORCE HIDE Header */
+}
+
+/* 🔥 HIDE SIDEBARS IN PREVIEW */
+.app.preview .sidebar,
+.app.preview .editor {
+  display: none !important;
+}
+
+/* 🔥 RESET GRID IN PREVIEW TO FULL WIDTH */
+.app.preview .body {
+  display: flex !important;
+  /* Switch to flex center */
+  padding: 0 !important;
+  align-items: center;
+  justify-content: center;
+  background: #111;
+  /* Optional: Theater mode bg */
+}
+
+/* 🔥 CLEAN CANVAS CONTAINER IN PREVIEW */
+.app.preview .center {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+
+/* 🔥 EXIT PREVIEW BUTTON */
+.exit-preview-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  /* 🔥 Fading Effect */
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.exit-preview-btn:hover {
+  opacity: 1;
+}
+
+/* Make sure it's accessible via keyboard or if we want it slightly visible */
+.app:hover .exit-preview-btn {
+  opacity: 0.3;
+  /* Show slightly when mouse moves in app? Or just 0.2 default? */
+}
+
+.exit-preview-btn:hover {
+  opacity: 1 !important;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  background: var(--gradient-main);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.tabs {
+  background: var(--panel);
+  border-radius: 999px;
+  padding: 6px;
+  display: flex;
+  gap: 6px;
+}
+
+.tab {
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.tab.active {
+  background: var(--gradient-main);
+  color: white;
+}
+
+.download {
+  padding: 12px 26px;
+  border-radius: 999px;
+  border: none;
+  background: var(--gradient-main);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ... existing code ... */
+
+/* ================= LAYOUT ================= */
+
+.body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 240px 1fr 300px;
+  gap: 24px;
+  padding: 24px;
+  overflow: hidden;
+  /* Ensure grid doesn't scroll */
+  height: 100%;
+  /* Fill remaining space */
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar {
+  background: var(--panel);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sidebar h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.slides-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.slide-item {
+  height: 56px;
+  padding: 0 16px;
+  border-radius: 20px;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow-soft);
+  transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  /* 🔥 Smooth easing */
+  cursor: pointer;
+}
+
+.slide-item:hover {
+  transform: translateX(6px);
+  /* 🔥 Slide right instead of up */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.slide-item.active {
+  background: var(--gradient-main);
+  color: white;
+  font-weight: 700;
+}
+
+.slide-btn {
+  all: unset;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.delete-slide {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: #f3f3f3;
+  color: #999;
+  cursor: pointer;
+  opacity: 0;
+  transition: 0.2s;
+}
+
+.slide-item:hover .delete-slide {
+  opacity: 1;
+}
+
+.delete-slide:hover {
+  background: #ffe5e5;
+  color: #d11a2a;
+  transform: scale(1.1);
+}
+
+.add-slide {
+  margin-top: 12px;
+  height: 52px;
+  border-radius: 999px;
+  border: none;
+  background: var(--gradient-main);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s ease;
+}
+
+.add-slide:hover {
+  transform: translateY(-2px);
+  /* 🔥 Lift up behavior for primary button */
+  box-shadow: 0 15px 35px rgba(0, 74, 173, 0.25);
+}
+
+/* ... existing code ... */
+
+/* ================= CANVAS ================= */
+
+.center {
+  background: var(--panel);
+  border-radius: var(--radius-xl);
+  padding: 20px;
+  /* Reduced padding */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  /* Clip extra content */
+  width: 100%;
+  height: 100%;
+}
+
+/* ... existing code ... */
+
+/* ================= INPUT CARD (NEW – PRO) ================= */
+
+.input-card {
+  background: var(--white);
+  border-radius: 18px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  /* 🔥 Force spacing */
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: nowrap;
+  /* 🔥 Prevent wrapping */
+
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease;
+}
+
+.input-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* INPUT INSIDE CARD */
+.input-card .input {
+  flex: 1;
+  min-width: 0;
+  /* 🔥 Flexbox text overflow fix */
+  border: none;
+  outline: none;
+  background: transparent;
+
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.input-card .input::placeholder {
+  color: var(--muted);
+}
+
+/* TRASH ICON */
+.input-delete {
+  flex-shrink: 0;
+  /* 🔥 Don't squash me */
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #f3f3f3;
+  color: #999;
+  cursor: pointer;
+
+  opacity: 0;
+  transition: all 0.2s ease;
+}
+
+.input-card:hover .input-delete {
+  opacity: 1;
+}
+
+.input-delete:hover {
+  background: #ffe5e5;
+  color: #d11a2a;
+  transform: scale(1.1);
+}
+
+/* ================= GLOBAL INPUT (KEEPED) ================= */
+
+.input {
+  width: 100%;
+  height: 50px;
+  padding: 0 18px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: var(--white);
+  font-size: 15px;
+  box-shadow: inset 0 0 0 1px #eee;
+}
+
+/* 🔥 OVERRIDE INPUT INSIDE CARD */
+.input-card .input {
+  height: auto;
+  padding: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+/* ================= ACTION BUTTON ================= */
+
+.add-content-btn {
+  margin-top: 12px;
+  width: 100%;
+  /* 🔥 Full width matching inputs */
+  padding: 14px 32px;
+  border-radius: 18px;
+  /* Match input card radius? or keep pill? User asked for "similar to inputs", inputs have radius-md */
+  border: none;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  color: white;
+  background: var(--gradient-main);
+  /* 🔥 Match Logo Gradient */
+  box-shadow: 0 14px 32px rgba(0, 74, 173, 0.2);
+  /* Adjust shadow color to match blue */
+}
+
+/* ================= WATERMARK ================= */
+
+.watermark {
+  position: absolute;
+  bottom: 28px;
+  right: 32px;
+  width: 120px;
+  opacity: 0.7;
+  pointer-events: none;
+}
